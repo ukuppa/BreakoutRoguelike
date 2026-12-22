@@ -6,8 +6,14 @@ public class KillZone : MonoBehaviour
     {
         if (other.TryGetComponent(out BallController ball))
         {
-            ball.ResetBall();
-            // Later: notify GameManager to subtract 1 life here
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.OnBallLost(ball);
+            }
+            else
+            {
+                ball.ResetBall();
+            }
         }
     }
 }

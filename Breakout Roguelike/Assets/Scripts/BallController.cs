@@ -5,6 +5,9 @@ public class  BallController :MonoBehaviour
 {
     [Header("Ball Settings")] 
     [SerializeField] private float speed = 8f;
+    [SerializeField] private int damage = 1;
+
+    public int Damage => damage;
     [Header("Launch Settings")]
     [SerializeField] private Transform paddleTransform;
     [SerializeField] private Vector2 paddleOffset = new Vector2(0f, 0.5f);
@@ -26,6 +29,11 @@ public class  BallController :MonoBehaviour
 
     void Update()
     {
+        if (GameManager.Instance != null && !GameManager.Instance.IsPlaying)
+        {
+            return;
+        }
+
         if (!isLaunched)
         {
             transform.position = (Vector2)paddleTransform.position + paddleOffset;
